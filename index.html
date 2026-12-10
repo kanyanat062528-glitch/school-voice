@@ -379,6 +379,151 @@ navigator.serviceWorker.register("./sw.js").catch(() => {});
 });
 }
 </script>
+  
+<!-- SCHOOL VOICE: ระบบติดตามสถานะ -->
+<section id="sv-tracking">
+  <div class="sv-heading">
+    <span class="sv-bell">🔔</span>
+    <h2>ติดตามสถานะสิ่งของ</h2>
+    <p>เช็กความคืบหน้าการแจ้งของหายได้ที่นี่ 💙</p>
+  </div>
+
+  <div id="sv-list">
+    <p class="sv-loading">กำลังโหลดข้อมูล... ☁️</p>
+  </div>
+
+  <p class="sv-note">
+    ✨ ข้อมูลสถานะอัปเดตจากระบบ School Voice
+  </p>
+</section>
+
+<style>
+#sv-tracking {
+  margin: 30px auto;
+  padding: 22px;
+  max-width: 650px;
+  background: #f0f8ff;
+  border: 2px solid #cce8ff;
+  border-radius: 24px;
+  font-family: sans-serif;
+  color: #315b7d;
+}
+#sv-tracking .sv-heading {
+  text-align: center;
+}
+#sv-tracking .sv-bell {
+  font-size: 38px;
+}
+#sv-tracking h2 {
+  margin: 8px 0;
+  color: #347db4;
+}
+#sv-tracking .sv-heading p,
+#sv-tracking .sv-note {
+  font-size: 13px;
+}
+#sv-tracking .sv-card {
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #d9edff;
+}
+#sv-tracking .sv-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+#sv-tracking .sv-card p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+#sv-tracking .sv-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  background: #fff0c9;
+  color: #986500;
+}
+#sv-tracking .sv-status.done {
+  background: #d9f8e5;
+  color: #187342;
+}
+#sv-tracking .sv-status.progress {
+  background: #dceeff;
+  color: #246ba6;
+}
+#sv-tracking .sv-note {
+  text-align: center;
+  color: #7396b2;
+}
+#sv-tracking .sv-loading {
+  text-align: center;
+  padding: 20px;
+}
+</style>
+
+<script>
+const SV_API =
+"https://script.google.com/macros/s/AKfycbz6vRiL-vz5IfwY2sinZZIQpGz3mfBEwdj_I2laNx-csYa-J5o5zBqf_TTAcQWR8TF4/exec";
+
+window.schoolVoiceStatusCallback = function(data) {
+  const list = document.getElementById("sv-list");
+
+  if (!Array.isArray(data) || data.length === 0) {
+    list.innerHTML =
+      '<p class="sv-loading">ยังไม่มีรายการแจ้งสิ่งของ 💙</p>';
+    return;
+  }
+
+  list.innerHTML = data.map(item => {
+    const status = item.status || "รอดำเนินการ";
+    let statusClass = "";
+
+    if (status.includes("สำเร็จ") ||
+        status.includes("ได้รับของคืน")) {
+      statusClass = "done";
+    } else if (status.includes("กำลัง")) {
+      statusClass = "progress";
+    }
+
+    const safe = value => String(value || "-")
+      .replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+
+    return `
+      <div class="sv-card">
+        <h3>🎒 ${safe(item.item)}</h3>
+        <p>ประเภท: ${safe(item.type)}</p>
+        <p>สถานที่: ${safe(item.place)}</p>
+        <p>วันที่: ${safe(item.date)}</p>
+        <span class="sv-status ${statusClass}">
+          ${safe(status)}
+        </span>
+      </div>
+    `;
+  }).join("");
+};
+
+(function() {
+  const script = document.createElement("script");
+  script.src = SV_API + "?callback=schoolVoiceStatusCallback";
+  script.onerror = function() {
+    document.getElementById("sv-list").innerHTML =
+      '<p class="sv-loading">โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</p>';
+  };
+  document.body.appendChild(script);
+})();
+</script>
+<!-- END SCHOOL VOICE TRACKING -->
+  
 </body>
 </html>
                                                                                                       </html>
