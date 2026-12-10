@@ -1,8 +1,132 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#145da0"/>
-  <path d="M256 90c-72 0-125 55-125 130v78l-34 55c-8 13 1 29 17 29h284c16 0 25-16 17-29l-34-55v-78c0-75-53-130-125-130z" fill="#fff"/>
-  <circle cx="256" cy="415" r="27" fill="#fff"/>
-  <path d="M205 385c8 19 27 30 51 30s43-11 51-30" fill="none" stroke="#145da0" stroke-width="12" stroke-linecap="round"/>
-  <path d="M256 55v-20M105 130l-18-18M407 130l18-18" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fbff"/>
+      <stop offset="55%" stop-color="#a8ddff"/>
+      <stop offset="100%" stop-color="#72baff"/>
+    </linearGradient>
+    <linearGradient id="bell" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dff4ff"/>
+    </linearGradient>
+    <linearGradient id="bow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8edaff"/>
+      <stop offset="100%" stop-color="#349de5"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- พื้นหลัง -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="248" r="205" fill="#ffffff" opacity=".23"/>
+  <circle cx="256" cy="248" r="183" fill="none"
+          stroke="#ffffff" stroke-width="5" opacity=".75"/>
+
+  <!-- เมฆ -->
+  <g fill="#ffffff" opacity=".9">
+    <path d="M65 335 Q48 315 70 299 Q78 273 108 285
+             Q125 260 148 285 Q174 282 177 310
+             Q190 335 162 343 H86 Q65 344 65 335Z"/>
+    <path d="M352 105 Q341 88 361 77 Q375 52 398 73
+             Q422 62 431 88 Q455 91 449 116
+             H373 Q354 118 352 105Z"/>
+  </g>
+
+  <!-- ดาวตกแต่ง -->
+  <g fill="#fff8c9">
+    <path d="M105 125 L116 151 L142 162 L116 173 L105 199
+             L94 173 L68 162 L94 151Z"/>
+    <path d="M408 295 L417 316 L438 325 L417 334
+             L408 355 L399 334 L378 325 L399 316Z"/>
+    <path d="M362 390 L369 405 L385 412 L369 419
+             L362 435 L355 419 L339 412 L355 405Z"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="172" cy="105" r="8"/>
+    <circle cx="385" cy="190" r="7"/>
+    <circle cx="91" cy="245" r="6"/>
+    <circle cx="318" cy="80" r="6"/>
+  </g>
+
+  <!-- เงามาสคอต -->
+  <ellipse cx="256" cy="405" rx="112" ry="17"
+           fill="#397db5" opacity=".25" filter="url(#shadow)"/>
+
+  <!-- ตัวกระดิ่ง -->
+  <path d="M148 345 Q169 319 172 250
+           Q172 143 256 143
+           Q340 143 340 250
+           Q343 319 364 345
+           Q378 365 351 375
+           H161 Q134 365 148 345Z"
+        fill="url(#bell)" stroke="#75b9e5" stroke-width="9"
+        stroke-linejoin="round"/>
+
+  <!-- ไฮไลต์ -->
+  <path d="M190 197 Q205 165 236 166"
+        fill="none" stroke="#ffffff" stroke-width="12"
+        stroke-linecap="round" opacity=".9"/>
+
+  <!-- โบว์ใหญ่ -->
+  <path d="M256 151 C210 89 155 101 173 153
+           C185 192 228 181 256 151Z"
+        fill="url(#bow)" stroke="#ffffff" stroke-width="9"/>
+  <path d="M256 151 C302 89 357 101 339 153
+           C327 192 284 181 256 151Z"
+        fill="url(#bow)" stroke="#ffffff" stroke-width="9"/>
+  <path d="M193 132 Q207 116 225 133"
+        fill="none" stroke="#dff7ff" stroke-width="8"
+        stroke-linecap="round"/>
+  <path d="M319 132 Q305 116 287 133"
+        fill="none" stroke="#dff7ff" stroke-width="8"
+        stroke-linecap="round"/>
+  <circle cx="256" cy="151" r="21"
+          fill="#258bc9" stroke="#ffffff" stroke-width="7"/>
+  <circle cx="250" cy="145" r="6" fill="#ffffff"/>
+
+  <!-- ใบหน้า -->
+  <ellipse cx="218" cy="265" rx="10" ry="15" fill="#527b9b"/>
+  <ellipse cx="294" cy="265" rx="10" ry="15" fill="#527b9b"/>
+  <circle cx="215" cy="260" r="3.5" fill="#ffffff"/>
+  <circle cx="291" cy="260" r="3.5" fill="#ffffff"/>
+  <path d="M240 286 Q256 301 272 286"
+        fill="none" stroke="#527b9b" stroke-width="7"
+        stroke-linecap="round"/>
+  <ellipse cx="193" cy="288" rx="19" ry="11"
+           fill="#ffabc4" opacity=".85"/>
+  <ellipse cx="319" cy="288" rx="19" ry="11"
+           fill="#ffabc4" opacity=".85"/>
+
+  <!-- หัวใจเล็ก -->
+  <path d="M256 326
+           C243 311 222 319 228 335
+           C232 346 256 359 256 359
+           C256 359 280 346 284 335
+           C290 319 269 311 256 326Z"
+        fill="#ff9dbb" stroke="#ffffff" stroke-width="5"/>
+
+  <!-- ฐานกระดิ่ง -->
+  <path d="M222 377 Q256 399 290 377"
+        fill="none" stroke="#6bb7e6" stroke-width="11"
+        stroke-linecap="round"/>
+  <circle cx="256" cy="400" r="19"
+          fill="#4aa8e5" stroke="#ffffff" stroke-width="6"/>
+  <circle cx="250" cy="394" r="5" fill="#ffffff"/>
+
+  <!-- ปีกข้างเล็ก ๆ -->
+  <path d="M143 277 Q112 254 111 286 Q114 309 150 311"
+        fill="#ffffff" stroke="#75b9e5" stroke-width="6"/>
+  <path d="M369 277 Q400 254 401 286 Q398 309 362 311"
+        fill="#ffffff" stroke="#75b9e5" stroke-width="6"/>
+
+  <!-- กรอบป้ายด้านล่าง -->
+  <rect x="155" y="431" width="202" height="47" rx="23"
+        fill="#ffffff" stroke="#73bde9" stroke-width="5"/>
+  <text x="256" y="461" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="23"
+        font-weight="bold" letter-spacing="1.5"
+        fill="#348fc9">SCHOOL VOICE</text>
 </svg>
