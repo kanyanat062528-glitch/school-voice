@@ -80,6 +80,486 @@
   <main>
     <div class="section-title">เลือกบริการที่ต้องการ</div>
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dceeff">
+<title>School Voice | Lost & Found</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --blue:#3989d6;
+  --dark:#24649f;
+  --light:#eaf5ff;
+  --pale:#f5faff;
+  --white:#ffffff;
+  --text:#365675;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  font-family:'Kanit',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 10%,#d9edff 0,transparent 30%),
+    radial-gradient(circle at 90% 40%,#e4f2ff 0,transparent 30%),
+    #f7fbff;
+  min-height:100vh;
+}
+
+button { font-family:inherit; cursor:pointer; }
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #e1effb;
+}
+
+.nav {
+  max-width:1050px;
+  margin:auto;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  color:var(--dark);
+  font-size:20px;
+}
+
+.brand img {
+  width:45px;
+  height:45px;
+  object-fit:contain;
+}
+
+.nav a {
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+  margin-left:18px;
+}
+
+.nav a:hover { color:var(--blue); }
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:25px 20px 100px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#d9edff,#f4faff 60%,#c5e3ff);
+  border:1px solid white;
+  border-radius:30px;
+  padding:40px 35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:290px;
+  box-shadow:0 12px 35px #8bbce522;
+}
+
+.hero::before,.hero::after {
+  content:"✦";
+  position:absolute;
+  color:#ffffff;
+  font-size:40px;
+  opacity:.8;
+}
+
+.hero::before { top:20px; right:30%; }
+.hero::after { bottom:20px; left:48%; }
+
+.hero-text { position:relative; z-index:2; }
+
+.tag {
+  display:inline-block;
+  background:white;
+  color:var(--blue);
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+.hero h1 {
+  font-size:clamp(29px,5vw,43px);
+  line-height:1.3;
+  color:#24649f;
+  margin:15px 0 8px;
+}
+
+.hero p {
+  font-size:15px;
+  line-height:1.8;
+  max-width:470px;
+  margin:0;
+  color:#547795;
+}
+
+.hero-logo {
+  width:190px;
+  max-width:35%;
+  filter:drop-shadow(0 12px 12px #6c9fc533);
+  animation:float 3s ease-in-out infinite;
+  z-index:2;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-12px); }
+}
+
+.section-title {
+  margin:38px 0 18px;
+}
+
+.section-title h2 {
+  color:var(--dark);
+  margin:0;
+  font-size:24px;
+}
+
+.section-title p {
+  color:#829db5;
+  margin:3px 0;
+  font-size:13px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.card {
+  background:white;
+  padding:25px;
+  border:1px solid #e6f2fc;
+  border-radius:24px;
+  box-shadow:0 8px 25px #78a9d515;
+  transition:.25s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 15px 30px #78a9d530;
+}
+
+.card-icon {
+  width:65px;
+  height:65px;
+  border-radius:20px;
+  background:#e9f4ff;
+  display:grid;
+  place-items:center;
+  font-size:32px;
+}
+
+.card h3 {
+  margin:15px 0 5px;
+  color:#286da9;
+  font-size:20px;
+}
+
+.card p {
+  font-size:13px;
+  color:#829bb2;
+  line-height:1.7;
+  min-height:42px;
+}
+
+.action {
+  display:inline-block;
+  width:100%;
+  margin-top:12px;
+  border:0;
+  border-radius:14px;
+  padding:13px;
+  background:linear-gradient(135deg,#58a5e9,#3685d1);
+  color:white;
+  font-size:15px;
+  font-weight:600;
+  text-align:center;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.action:hover {
+  transform:scale(1.025);
+  box-shadow:0 7px 18px #3685d155;
+}
+
+.secondary {
+  background:#eaf4ff;
+  color:#347fbe;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.step {
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  border:1px solid #e8f2fc;
+}
+
+.step .number {
+  margin:auto;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#dceeff;
+  color:#337fbd;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+}
+
+.step h4 {
+  color:#286da9;
+  margin:12px 0 5px;
+}
+
+.step p {
+  font-size:12px;
+  color:#829bb2;
+  line-height:1.7;
+  margin:0;
+}
+
+.about {
+  margin-top:35px;
+  padding:25px;
+  border-radius:24px;
+  background:linear-gradient(120deg,#e4f2ff,#f5faff);
+  text-align:center;
+}
+
+.about h2 { color:var(--dark); }
+
+.about p {
+  max-width:650px;
+  margin:auto;
+  font-size:14px;
+  line-height:1.9;
+  color:#62819d;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+  color:#92aabe;
+}
+
+.bottom-nav {
+  display:none;
+}
+
+@media(max-width:650px) {
+  .nav { padding:10px 15px; }
+  .nav-links { display:none; }
+  main { padding:18px 15px 100px; }
+
+  .hero {
+    padding:27px 20px;
+    min-height:240px;
+    border-radius:25px;
+  }
+
+  .hero-logo { width:115px; max-width:34%; }
+
+  .hero p { font-size:12px; }
+
+  .cards { gap:12px; }
+
+  .card {
+    padding:16px 13px;
+    border-radius:19px;
+  }
+
+  .card h3 { font-size:16px; }
+  .card p { font-size:11px; min-height:55px; }
+  .card-icon { width:52px; height:52px; font-size:25px; }
+
+  .action { font-size:12px; padding:11px 5px; }
+
+  .steps { grid-template-columns:1fr; }
+
+  .bottom-nav {
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    justify-content:space-around;
+    padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px);
+    border-top:1px solid #e1effb;
+    z-index:30;
+  }
+
+  .bottom-nav a {
+    text-decoration:none;
+    color:#7292ad;
+    font-size:11px;
+    text-align:center;
+  }
+
+  .bottom-nav span {
+    display:block;
+    font-size:21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="./icon-192.png" alt="School Voice Logo">
+      SCHOOL VOICE
+    </div>
+    <nav class="nav-links">
+      <a href="#home">หน้าแรก</a>
+      <a href="#report">แจ้งข้อมูล</a>
+      <a href="#howto">วิธีใช้งาน</a>
+      <a href="#about">เกี่ยวกับเรา</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="tag">WELCOME TO SCHOOL VOICE ♡</span>
+    <h1>ของหายไม่ต้องกังวล<br>ให้เราช่วยตามหา ✨</h1>
+    <p>
+      ระบบแจ้งของหายและแจ้งพบสิ่งของ
+      ภายในโรงเรียนเกาะสมุย
+      ใช้งานง่าย สะดวก และรวดเร็ว
+    </p>
+  </div>
+  <img class="hero-logo" src="./icon-512.png" alt="น้องกระดิ่ง School Voice">
+</section>
+
+<section id="report">
+  <div class="section-title">
+    <h2>♡ เลือกบริการที่ต้องการ</h2>
+    <p>เลือกเมนูด้านล่างเพื่อเริ่มแจ้งข้อมูล</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <h3>แจ้งของหาย</h3>
+      <p>ทำของหายใช่ไหม? แจ้งรายละเอียดสิ่งของที่หาย เพื่อให้ทางโรงเรียนช่วยติดตาม</p>
+      <a class="action" href="https://forms.gle/JEmEYybswmc2hKVF9" target="_blank" rel="noopener">แจ้งของหาย →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎁</div>
+      <h3>แจ้งพบของ</h3>
+      <p>พบสิ่งของที่มีคนทำหายหรือไม่? ช่วยแจ้งข้อมูลเพื่อส่งคืนเจ้าของ</p>
+      <a class="action secondary" href="https://forms.gle/JEmEYybswmc2hKVF9" target="_blank" rel="noopener">แจ้งพบของ →</a>
+    </div>
+  </div>
+</section>
+
+<section id="howto">
+  <div class="section-title">
+    <h2>♡ วิธีใช้งาน School Voice</h2>
+    <p>เพียง 3 ขั้นตอน ก็สามารถแจ้งข้อมูลได้แล้ว</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="number">01</div>
+      <h4>เลือกเมนู</h4>
+      <p>เลือกแจ้งของหายหรือแจ้งพบของ</p>
+    </div>
+    <div class="step">
+      <div class="number">02</div>
+      <h4>กรอกข้อมูล</h4>
+      <p>กรอกรายละเอียดสิ่งของให้ครบถ้วน</p>
+    </div>
+    <div class="step">
+      <div class="number">03</div>
+      <h4>ส่งข้อมูล</h4>
+      <p>ตรวจสอบข้อมูลและกดส่งแบบฟอร์ม</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>☁️ About School Voice</h2>
+  <p>
+    School Voice คือระบบแจ้งของหายและแจ้งพบสิ่งของ
+    ภายในโรงเรียนเกาะสมุย
+    จัดทำขึ้นเพื่อเพิ่มความสะดวกในการแจ้งข้อมูล
+    และช่วยให้การติดตามสิ่งของเป็นเรื่องง่ายยิ่งขึ้น
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <p>♡ SCHOOL VOICE • LOST & FOUND SYSTEM ♡</p>
+  <p>โรงเรียนเกาะสมุย</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="#home"><span>⌂</span>หน้าแรก</a>
+  <a href="#report"><span>＋</span>แจ้งข้อมูล</a>
+  <a href="#howto"><span>♡</span>วิธีใช้งาน</a>
+  <a href="#about"><span>☁</span>เกี่ยวกับเรา</a>
+</nav>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.log("Service Worker:", error));
+  });
+}
+</script>
+
+</body>
+</html>
+    
     <section class="card">
       <div class="card-icon">🔎</div>
       <h2>แจ้งของหาย</h2>
