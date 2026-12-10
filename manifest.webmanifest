@@ -1,0 +1,20 @@
+
+{
+  "name": "School Voice",
+  "short_name": "School Voice",
+  "description": "ระบบแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f7fc",
+  "theme_color": "#145da0",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
