@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#145DA0">
+  <meta name="description" content="ระบบแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน">
+  <title>School Voice | ระบบแจ้งของหาย</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #f2f7fc;
+      color: #19334d;
+    }
+    header {
+      background: #145da0;
+      color: white;
+      padding: 22px 20px 30px;
+      border-radius: 0 0 26px 26px;
+    }
+    .brand { font-size: 21px; font-weight: 800; letter-spacing: 1px; }
+    .subbrand { font-size: 12px; opacity: .85; margin-top: 3px; }
+    .hero { padding: 25px 4px 5px; }
+    .hero h1 { font-size: 25px; margin: 0 0 9px; }
+    .hero p { font-size: 14px; line-height: 1.7; margin: 0; opacity: .92; }
+    main { padding: 20px 16px 100px; max-width: 600px; margin: auto; }
+    .section-title { font-size: 18px; font-weight: 750; margin: 8px 0 14px; }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px #173d5b10;
+    }
+    .card-icon { font-size: 30px; }
+    .card h2 { font-size: 18px; margin: 9px 0 5px; }
+    .card p { font-size: 13px; color: #64788b; line-height: 1.6; margin: 0 0 16px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #1769aa;
+      color: white;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn.secondary { background: white; color: #1769aa; border: 1.5px solid #1769aa; }
+    .info { background: #e4f1fc; border-radius: 16px; padding: 17px; margin-top: 20px; }
+    .info h3 { margin: 0 0 7px; font-size: 15px; }
+    .info p { font-size: 13px; line-height: 1.7; margin: 0; color: #49647d; }
+    footer { text-align: center; color: #71869a; font-size: 12px; padding: 20px 10px; }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: white; border-top: 1px solid #e3eaf1;
+      display: flex; justify-content: space-around;
+      padding: 11px 5px calc(11px + env(safe-area-inset-bottom));
+    }
+    nav a { color: #42617e; text-decoration: none; font-size: 12px; text-align: center; }
+    nav span { display: block; font-size: 20px; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SCHOOL VOICE</div>
+    <div class="subbrand">LOST & FOUND SYSTEM</div>
+    <div class="hero">
+      <h1>ยินดีต้อนรับ 👋</h1>
+      <p>ระบบแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน<br>
+      เพื่อช่วยให้สิ่งของกลับคืนสู่เจ้าของอย่างสะดวก</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">เลือกบริการที่ต้องการ</div>
+
+    <section class="card">
+      <div class="card-icon">🔎</div>
+      <h2>แจ้งของหาย</h2>
+      <p>สำหรับนักเรียนที่ทำสิ่งของสูญหาย และต้องการแจ้งรายละเอียด</p>
+      <a class="btn" href="https://forms.gle/JEmEYybswmc2hKVF9" target="_blank" rel="noopener">แจ้งของหาย</a>
+    </section>
+
+    <section class="card">
+      <div class="card-icon">📦</div>
+      <h2>แจ้งพบสิ่งของ</h2>
+      <p>สำหรับนักเรียนที่พบสิ่งของและต้องการแจ้งให้เจ้าของทราบ</p>
+      <a class="btn secondary" href="https://forms.gle/JEmEYybswmc2hKVF9" target="_blank" rel="noopener">แจ้งพบสิ่งของ</a>
+    </section>
+
+    <section class="info" id="how">
+      <h3>📌 วิธีใช้งาน</h3>
+      <p>1. เลือกบริการที่ต้องการ<br>
+      2. กรอกรายละเอียดในแบบฟอร์ม<br>
+      3. ตรวจสอบข้อมูลก่อนส่ง<br>
+      4. ติดต่อห้องประชาสัมพันธ์ของโรงเรียนเพื่อสอบถามเรื่องสิ่งของ</p>
+    </section>
+
+    <section class="info" id="about">
+      <h3>ℹ️ เกี่ยวกับ School Voice</h3>
+      <p>ระบบช่วยแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน เพื่อให้การติดตามสิ่งของเป็นระเบียบและสะดวกยิ่งขึ้น</p>
+    </section>
+
+    <footer>School Voice · Lost & Found System</footer>
+  </main>
+
+  <nav>
+    <a href="#"><span>⌂</span>หน้าหลัก</a>
+    <a href="#how"><span>☷</span>วิธีใช้งาน</a>
+    <a href="#about"><span>ⓘ</span>เกี่ยวกับเรา</a>
+  </nav>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+        </html>
+        
