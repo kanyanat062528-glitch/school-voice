@@ -387,7 +387,14 @@ navigator.serviceWorker.register("./sw.js").catch(() => {});
     <h2>ติดตามสถานะสิ่งของ</h2>
     <p>เช็กความคืบหน้าการแจ้งของหายได้ที่นี่ 💙</p>
   </div>
-
+<div class="sv-search">
+  <input
+    type="text"
+    id="sv-search-input"
+    placeholder="🔍 ค้นหาชื่อสิ่งของ..."
+    oninput="filterSchoolVoiceItems()"
+  >
+</div>
   <div id="sv-list">
     <p class="sv-loading">กำลังโหลดข้อมูล... ☁️</p>
   </div>
@@ -521,7 +528,25 @@ window.schoolVoiceStatusCallback = function(data) {
   };
   document.body.appendChild(script);
 })();
-</script>
+</script><style>
+.sv-search {
+  margin: 15px 0;
+}
+.sv-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 2px solid #cce8ff;
+  border-radius: 15px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+  color: #315b7d;
+}
+.sv-search input:focus {
+  border-color: #70b9ef;
+}
+</style>
 <!-- END SCHOOL VOICE TRACKING -->
   
 </body>
