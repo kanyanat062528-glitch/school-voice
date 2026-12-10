@@ -1,250 +1,1018 @@
-" alt="มาสคอต School Voice"></div>
-<div class="sticker one">🔔 เสียงเล็ก ๆ ที่มีความหมาย</div>
-<div class="sticker two">☁️ ตามหาของกันเถอะ!</div>
-</div>
-</div>
+                              
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff3ff">
+
+  <title>School Voice | พื้นที่เล็ก ๆ เพื่อเสียงของเรา</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="School Voice 🎀">
+  <meta property="og:description" content="ระบบแจ้งของหายและแจ้งพบของ โรงเรียนเกาะสมุย">
+  <meta property="og:url" content="https://kanyanat062528-glitch.github.io/school-voice/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/kanyanat062528-glitch/school-voice/b815599a8ca1696aea5b62280cf4c89a37187b3b/file_00000000349c8207b0235cd3d0125485.png">
+  <meta property="og:image:width" content="1200">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#78c9f5;
+  --dark:#318fc5;
+  --pale:#eff9ff;
+  --pink:#ffdce9;
+  --ink:#36566d;
+  --muted:#7b9aae;
+  --shadow:0 12px 35px rgba(92,166,207,.13);
+}
+
+* {
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  font-family:'Kanit',sans-serif;
+  color:var(--ink);
+  background:#f7fcff;
+  overflow-x:hidden;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.container {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #e6f4fc;
+}
+
+.nav-inner {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:21px;
+  font-weight:700;
+  color:#318fc5;
+}
+
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+
+.nav-links {
+  display:flex;
+  gap:18px;
+  align-items:center;
+  font-size:13px;
+  color:#64869b;
+}
+
+.nav-cta {
+  background:#75c6f1;
+  color:white;
+  padding:10px 19px;
+  border-radius:30px;
+}
+
+.hero {
+  padding:75px 0 85px;
+  background:linear-gradient(135deg,#e5f6ff,#f8fcff 55%,#e9f7ff);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:30px;
+}
+
+.eyebrow {
+  display:inline-block;
+  background:white;
+  color:#4aaddd;
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  box-shadow:var(--shadow);
+}
+
+.hero h1 {
+  font-size:clamp(38px,6vw,66px);
+  line-height:1.2;
+  margin:20px 0 14px;
+  color:#328fc3;
+}
+
+.hero h1 span {
+  color:#f19bbd;
+}
+
+.hero p {
+  color:#6e8da1;
+  line-height:1.9;
+  max-width:530px;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:27px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 23px;
+  border-radius:30px;
+  font-weight:500;
+  border:0;
+  font-size:14px;
+}
+
+.btn-primary {
+  background:#65bce9;
+  color:white;
+  box-shadow:0 8px 20px #c4e9fc;
+}
+
+.btn-secondary {
+  background:white;
+  color:#459fcf;
+  border:1px solid #ccecff;
+}
+
+.hero-art {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:340px;
+}
+
+.mascot {
+  width:min(300px,75%);
+  aspect-ratio:1;
+  background:white;
+  border:10px solid #d5efff;
+  border-radius:48% 52% 45% 55%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 20px 45px rgba(83,165,210,.2);
+  animation:bob 4s ease-in-out infinite;
+}
+
+.mascot img {
+  width:85%;
+  height:85%;
+  object-fit:contain;
+}
+
+.sticker {
+  position:absolute;
+  background:white;
+  padding:11px 16px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  color:#5b9fc4;
+  font-size:13px;
+}
+
+.sticker.one {
+  top:15%;
+  left:0;
+}
+
+.sticker.two {
+  bottom:13%;
+  right:0;
+}
+
+.sparkle {
+  position:absolute;
+  color:#f3b4cf;
+  font-size:30px;
+}
+
+.sparkle.s1 {
+  top:7%;
+  right:15%;
+}
+
+.sparkle.s2 {
+  bottom:8%;
+  left:12%;
+}
+
+@keyframes bob {
+  0%,100% {transform:translateY(0) rotate(-2deg)}
+  50% {transform:translateY(-12px) rotate(2deg)}
+}
+
+.mini-strip {
+  background:white;
+  padding:20px 0;
+}
+
+.strip-inner {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+  color:#79a7c0;
+  font-size:14px;
+}
+
+.strip-inner span {
+  background:#f0f9ff;
+  padding:9px 17px;
+  border-radius:30px;
+}
+
+section {
+  padding:75px 0;
+}
+
+.section-head {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-tag {
+  color:#e89cbd;
+  font-size:13px;
+  font-weight:500;
+}
+
+.section-head h2 {
+  color:#378fbd;
+  font-size:clamp(27px,4vw,38px);
+  margin:8px 0;
+}
+
+.section-head p {
+  color:#83a0b1;
+  font-size:14px;
+}
+
+.report-section,
+.about-section {
+  background:white;
+}
+
+.report-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.report-card {
+  position:relative;
+  overflow:hidden;
+  padding:30px;
+  border-radius:28px;
+}
+
+.lost-card {
+  background:linear-gradient(135deg,#e8f6ff,#f6fbff);
+  border:1px solid #d9f0ff;
+}
+
+.found-card {
+  background:linear-gradient(135deg,#fff0f6,#fff9fc);
+  border:1px solid #ffe0ec;
+}
+
+.card-icon {
+  width:65px;
+  height:65px;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+  font-size:31px;
+  background:white;
+  box-shadow:var(--shadow);
+}
+
+.report-card h3 {
+  font-size:24px;
+  margin:17px 0 5px;
+}
+
+.report-card p {
+  color:#7996a8;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.report-card .btn {
+  margin-top:12px;
+}
+
+.card-decoration {
+  position:absolute;
+  right:20px;
+  top:18px;
+  font-size:40px;
+  opacity:.5;
+}
+
+#reportFormSection {
+  display:none;
+  background:#f0f9ff;
+}
+
+.form-card {
+  max-width:650px;
+  margin:auto;
+  background:white;
+  padding:28px;
+  border-radius:25px;
+  box-shadow:var(--shadow);
+}
+
+#reportFormSection label {
+  display:block;
+  color:#528eae;
+  font-size:14px;
+  margin:15px 0 7px;
+}
+
+#reportFormSection input,
+#reportFormSection textarea {
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #d8edf9;
+  border-radius:14px;
+  font-family:inherit;
+  font-size:14px;
+  color:#36566d;
+  background:#f8fcff;
+  outline:none;
+}
+
+#reportFormSection input:focus,
+#reportFormSection textarea:focus {
+  border-color:#78c9f5;
+  box-shadow:0 0 0 3px #e5f6ff;
+}
+
+#reportFormSection textarea {
+  resize:vertical;
+}
+
+.form-note {
+  font-size:12px;
+  color:#8aa5b6;
+  line-height:1.7;
+  text-align:center;
+  margin-top:15px;
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.how-section {
+  background:linear-gradient(180deg,#f2faff,#fff);
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+}
+
+.step {
+  background:white;
+  border:1px solid #e3f3fc;
+  border-radius:23px;
+  padding:22px 15px;
+  text-align:center;
+  box-shadow:0 8px 22px rgba(100,174,210,.08);
+}
+
+.step-number {
+  width:34px;
+  height:34px;
+  margin:0 auto 12px;
+  display:grid;
+  place-items:center;
+  background:#dff3ff;
+  color:#419dcd;
+  border-radius:50%;
+  font-weight:600;
+}
+
+.step-emoji {
+  font-size:32px;
+}
+
+.step h3 {
+  color:#4a9bc6;
+  font-size:16px;
+  margin:12px 0 7px;
+}
+
+.step p {
+  color:#88a1b0;
+  font-size:12px;
+  line-height:1.8;
+  margin:0;
+}
+
+.tip-box {
+  margin:28px auto 0;
+  max-width:750px;
+  background:#fff5fa;
+  border:1px dashed #f4bfd4;
+  border-radius:20px;
+  padding:18px 22px;
+  color:#a87991;
+  font-size:14px;
+  text-align:center;
+  line-height:1.8;
+}
+
+.about-card {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:30px;
+  align-items:center;
+  background:linear-gradient(135deg,#e9f7ff,#f8fcff);
+  padding:35px;
+  border-radius:30px;
+}
+
+.about-art {
+  min-height:220px;
+  display:grid;
+  place-items:center;
+  font-size:105px;
+  background:white;
+  border-radius:28px;
+}
+
+.about-text h3 {
+  color:#398fbd;
+  font-size:24px;
+  margin:0 0 12px;
+}
+
+.about-text p {
+  color:#7392a5;
+  font-size:14px;
+  line-height:2;
+  margin:0 0 12px;
+}
+
+.values {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:17px;
+}
+
+.values span {
+  background:white;
+  border:1px solid #d9effb;
+  color:#65a5c8;
+  padding:8px 13px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+.faq-section {
+  background:#f6fbff;
+}
+
+.faq-list {
+  max-width:780px;
+  margin:auto;
+  display:grid;
+  gap:12px;
+}
+
+details {
+  background:white;
+  border:1px solid #e4f2fa;
+  border-radius:18px;
+  padding:17px 20px;
+}
+
+summary {
+  cursor:pointer;
+  color:#528eae;
+  font-weight:500;
+}
+
+details p {
+  color:#829baa;
+  line-height:1.8;
+  font-size:14px;
+  margin-bottom:0;
+}
+
+.final-cta {
+  padding:55px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#dff3ff,#fff0f7);
+}
+
+.final-cta h2 {
+  color:#398fbd;
+  font-size:30px;
+  margin:0 0 10px;
+}
+
+.final-cta p {
+  color:#7b9aab;
+  font-size:14px;
+}
+
+footer {
+  background:#e9f6fd;
+  padding:30px 0;
+  text-align:center;
+  color:#7d9daf;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.footer-brand {
+  color:#398fbd;
+  font-size:20px;
+  font-weight:600;
+}
+
+.mobile-nav {
+  display:none;
+}
+
+/* ระบบติดตามสถานะ */
+.tracking-section {
+  background:linear-gradient(180deg,#f0f9ff,#fff);
+}
+
+.tracking-box {
+  max-width:760px;
+  margin:auto;
+  background:#f0f8ff;
+  border:2px solid #cce8ff;
+  border-radius:24px;
+  padding:22px;
+  color:#315b7d;
+}
+
+.tracking-heading {
+  text-align:center;
+}
+
+.tracking-heading .bell {
+  font-size:40px;
+}
+
+.tracking-heading h2 {
+  color:#347db4;
+  margin:8px 0;
+}
+
+.tracking-heading p {
+  font-size:13px;
+  color:#7396b2;
+}
+
+.search-box {
+  display:flex;
+  gap:8px;
+  margin:18px 0;
+}
+
+.search-box input {
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border:2px solid #cce8ff;
+  border-radius:15px;
+  font-family:inherit;
+  font-size:14px;
+  outline:none;
+}
+
+.search-box button {
+  border:0;
+  border-radius:15px;
+  padding:0 15px;
+  background:#65bce9;
+  color:white;
+}
+
+.sv-card {
+  background:white;
+  border-radius:17px;
+  padding:16px;
+  margin:12px 0;
+  border:1px solid #d9edff;
+  overflow-wrap:anywhere;
+}
+
+.sv-card h3 {
+  margin:0 0 8px;
+  font-size:17px;
+  color:#347db4;
+}
+
+.sv-card p {
+  margin:6px 0;
+  font-size:13px;
+  color:#64869b;
+}
+
+.sv-status {
+  display:inline-block;
+  border-radius:20px;
+  padding:6px 12px;
+  margin-top:8px;
+  font-size:12px;
+  font-weight:600;
+  background:#fff0c9;
+  color:#986500;
+}
+
+.sv-status.done {
+  background:#d9f8e5;
+  color:#187342;
+}
+
+.sv-status.progress {
+  background:#dceeff;
+  color:#246ba6;
+}
+
+.sv-loading {
+  text-align:center;
+  padding:20px;
+  color:#7396b2;
+  font-size:14px;
+}
+
+.tracking-note {
+  text-align:center;
+  color:#7396b2;
+  font-size:12px;
+  margin-top:18px;
+}
+
+@media(max-width:800px) {
+  .nav-links {display:none}
+  .hero-grid {grid-template-columns:1fr;text-align:center}
+  .hero p {margin-left:auto;margin-right:auto}
+  .hero-buttons {justify-content:center}
+  .hero-art {min-height:280px}
+  .mascot {width:230px}
+  .report-grid {grid-template-columns:1fr}
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .step:last-child {grid-column:1/-1}
+  .about-card {grid-template-columns:1fr}
+  .about-art {min-height:160px;font-size:80px}
+  section {padding:58px 0}
+}
+
+@media(max-width:430px) {
+  .brand {font-size:18px}
+  .brand img {width:40px;height:40px}
+  .hero {padding:55px 0}
+  .hero h1 {font-size:39px}
+  .steps {gap:10px}
+  .step {padding:18px 10px}
+  .about-card {padding:20px}
+  .mobile-nav {
+    display:flex;
+    position:fixed;
+    z-index:120;
+    bottom:10px;
+    left:5%;
+    width:90%;
+    justify-content:space-around;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    border:1px solid #e2f1fa;
+    border-radius:25px;
+    padding:10px 5px;
+    box-shadow:0 8px 30px rgba(75,150,190,.18);
+  }
+  .mobile-nav a {
+    text-align:center;
+    font-size:10px;
+    color:#6799b5;
+  }
+  .mobile-nav b {
+    display:block;
+    font-size:18px;
+  }
+  footer {padding-bottom:100px}
+  .form-card {padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#home">
+      <img src="icon.svg" alt="School Voice">
+      SCHOOL VOICE
+    </a>
+
+    <div class="nav-links">
+      <a href="#home">หน้าแรก</a>
+      <a href="#report">แจ้งรายการ</a>
+      <a href="#tracking">ติดตามสถานะ</a>
+      <a href="#how">วิธีใช้งาน</a>
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#faq">คำถามที่พบบ่อย</a>
+    </div>
+
+    <a class="nav-cta" href="#report">เริ่มใช้งาน ✨</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">🩵 พื้นที่เล็ก ๆ เพื่อเสียงของพวกเรา</span>
+
+      <h1>ของหายไม่ต้อง<br><span>ใจหาย!</span></h1>
+
+      <p>
+        ยินดีต้อนรับสู่ School Voice พื้นที่สำหรับแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน
+        เพื่อช่วยให้เจ้าของและสิ่งของที่พลัดหลงได้กลับมาเจอกันอีกครั้ง
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#report" class="btn btn-primary">เริ่มแจ้งรายการ ♡</a>
+        <a href="#how" class="btn btn-secondary">ดูวิธีใช้งาน ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">♡</span>
+
+      <div class="mascot">
+        <img src="icon.svg" alt="มาสคอต School Voice">
+      </div>
+
+      <div class="sticker one">🔔 เสียงเล็ก ๆ ที่มีความหมาย</div>
+      <div class="sticker two">☁️ ตามหาของกันเถอะ!</div>
+    </div>
+  </div>
 </header>
 
-<div class="mini-strip"><div class="container strip-inner">
-<span>🔍 ช่วยกันตามหาของ</span><span>🤝 แบ่งปันน้ำใจ</span><span>💙 โรงเรียนน่าอยู่ขึ้น</span>
-</div></div>
+<div class="mini-strip">
+  <div class="container strip-inner">
+    <span>🔍 ช่วยกันตามหาของ</span>
+    <span>🤝 แบ่งปันน้ำใจ</span>
+    <span>💙 โรงเรียนน่าอยู่ขึ้น</span>
+  </div>
+</div>
 
 <section class="report-section" id="report">
-<div class="container">
-<div class="section-head">
-<span class="section-tag">LET'S HELP EACH OTHER ✨</span>
-<h2>วันนี้เราจะช่วยอะไรได้บ้าง?</h2>
-<p>เลือกสิ่งที่ต้องการ แล้วกดปุ่มเพื่อกรอกข้อมูลได้เลย</p>
-</div>
-<div class="report-grid">
-<div class="report-card lost-card">
-<span class="card-decoration">☁️</span><div class="card-icon">🔎</div>
-<h3>แจ้งของหาย</h3>
-<p>ลืมของไว้ที่ไหนหรือเปล่า? ไม่ต้องกังวลไปนะ ลองแจ้งรายละเอียดสิ่งของและสถานที่ที่คาดว่าทำหาย เพื่อช่วยให้ตามหาได้ง่ายขึ้น</p>
-<button class="btn btn-primary" type="button" onclick="openReportForm('แจ้งของหาย')">แจ้งของหายเลย →</button>
-</div>
-<div class="report-card found-card">
-<span class="card-decoration">♡</span><div class="card-icon">🎁</div>
-<h3>แจ้งพบของ</h3>
-<p>เจอสิ่งของที่ใครสักคนอาจกำลังตามหาอยู่ไหม? มาช่วยแจ้งข้อมูล เพื่อให้เจ้าของมีโอกาสได้รับของคืนกันนะ</p>
-<button class="btn btn-primary" type="button" onclick="openReportForm('แจ้งพบของ')">แจ้งพบของเลย →</button>
-</div>
-</div>
-</div>
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">LET'S HELP EACH OTHER ✨</span>
+      <h2>วันนี้เราจะช่วยอะไรได้บ้าง?</h2>
+      <p>เลือกสิ่งที่ต้องการ แล้วกดปุ่มเพื่อกรอกข้อมูลได้เลย</p>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-card lost-card">
+        <span class="card-decoration">☁️</span>
+        <div class="card-icon">🔎</div>
+        <h3>แจ้งของหาย</h3>
+        <p>
+          ลืมของไว้ที่ไหนหรือเปล่า? ไม่ต้องกังวลไปนะ
+          ลองแจ้งรายละเอียดสิ่งของและสถานที่ที่คาดว่าทำหาย
+          เพื่อช่วยให้ตามหาได้ง่ายขึ้น
+        </p>
+        <button class="btn btn-primary" type="button"
+          onclick="openReportForm('แจ้งของหาย')">
+          แจ้งของหายเลย →
+        </button>
+      </div>
+
+      <div class="report-card found-card">
+        <span class="card-decoration">♡</span>
+        <div class="card-icon">🎁</div>
+        <h3>แจ้งพบของ</h3>
+        <p>
+          เจอสิ่งของที่ใครสักคนอาจกำลังตามหาอยู่ไหม?
+          มาช่วยแจ้งข้อมูล เพื่อให้เจ้าของมีโอกาสได้รับของคืนกันนะ
+        </p>
+        <button class="btn btn-primary" type="button"
+          onclick="openReportForm('แจ้งพบของ')">
+          แจ้งพบของเลย →
+        </button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="reportFormSection">
-<div class="container">
-<div class="section-head">
-<span class="section-tag">LET'S FIND IT TOGETHER 💙</span>
-<h2 id="formTitle">แบบฟอร์มแจ้งรายการ</h2>
-<p>กรอกข้อมูลให้ครบถ้วน เพื่อให้เราช่วยติดตามสิ่งของได้ง่ายขึ้น</p>
-</div>
-<div class="form-card">
-<form id="reportForm" method="POST"
-action="https://script.google.com/macros/s/AKfycbz6vRiL-vz5IfwY2sinZZIQpGz3mfBEwdj_I2laNx-csYa-J5o5zBqf_TTAcQWR8TF4/exec"
-target="submitFrame" onsubmit="return submitReport();">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">LET'S FIND IT TOGETHER 💙</span>
+      <h2 id="formTitle">แบบฟอร์มแจ้งรายการ</h2>
+      <p>กรอกข้อมูลให้ครบถ้วน เพื่อให้เราช่วยติดตามสิ่งของได้ง่ายขึ้น</p>
+    </div>
 
-<input type="hidden" name="type" id="reportType">
+    <div class="form-card">
+      <form id="reportForm"
+        method="POST"
+        action="https://script.google.com/macros/s/AKfycbz6vRiL-vz5IfwY2sinZZIQpGz3mfBEwdj_I2laNx-csYa-J5o5zBqf_TTAcQWR8TF4/exec"
+        target="submitFrame"
+        onsubmit="return submitReport();">
 
-<label for="classroom">🏫 ระดับชั้นและห้อง</label>
-<input id="classroom" name="classroom" required maxlength="30" placeholder="เช่น ม.6/5">
+        <input type="hidden" name="type" id="reportType">
 
-<label for="fullName">👤 ชื่อ - นามสกุล</label>
-<input id="fullName" name="fullName" required maxlength="100" placeholder="กรอกชื่อและนามสกุล">
+        <label for="classroom">🏫 ระดับชั้นและห้อง</label>
+        <input id="classroom" name="classroom" required
+          maxlength="30" placeholder="เช่น ม.6/5">
 
-<label for="item">🧸 สิ่งของ</label>
-<input id="item" name="item" required maxlength="100" placeholder="เช่น กระเป๋าสตางค์">
+        <label for="fullName">👤 ชื่อ - นามสกุล</label>
+        <input id="fullName" name="fullName" required
+          maxlength="100" placeholder="กรอกชื่อและนามสกุล">
 
-<label for="description">📝 รายละเอียดสิ่งของ</label>
-<textarea id="description" name="description" required maxlength="1000" rows="3" placeholder="สี ลักษณะ ยี่ห้อ หรือตำหนิของสิ่งของ"></textarea>
+        <label for="item">🧸 สิ่งของ</label>
+        <input id="item" name="item" required
+          maxlength="100" placeholder="เช่น กระเป๋าสตางค์">
 
-<label for="location">📍 สถานที่ที่หายหรือพบ</label>
-<input id="location" name="location" required maxlength="200" placeholder="เช่น โรงอาหาร อาคารเรียน">
+        <label for="description">📝 รายละเอียดสิ่งของ</label>
+        <textarea id="description" name="description" required
+          maxlength="1000" rows="3"
+          placeholder="สี ลักษณะ ยี่ห้อ หรือตำหนิของสิ่งของ"></textarea>
 
-<label for="eventDate">📅 วันที่หายหรือพบ</label>
-<input id="eventDate" type="date" name="eventDate" required>
+        <label for="location">📍 สถานที่ที่หายหรือพบ</label>
+        <input id="location" name="location" required
+          maxlength="200" placeholder="เช่น โรงอาหาร อาคารเรียน">
 
-<button type="submit" class="btn btn-primary" id="submitButton" style="width:100%;margin-top:22px">ส่งข้อมูลเลย 💌</button>
-<button type="button" class="btn btn-secondary" onclick="closeReportForm()" style="width:100%;margin-top:10px">กลับหน้าหลัก</button>
+        <label for="eventDate">📅 วันที่หายหรือพบ</label>
+        <input id="eventDate" type="date" name="eventDate" required>
 
-<p id="formMessage" class="form-note" aria-live="polite"></p>
-<p class="form-note">🔒 กรุณากรอกเฉพาะข้อมูลที่จำเป็นต่อการติดตามสิ่งของ และอย่าใส่ข้อมูลส่วนตัวที่ละเอียดอ่อน</p>
-</form>
-</div>
-</div>
+        <button type="submit" class="btn btn-primary"
+          id="submitButton" style="width:100%;margin-top:22px">
+          ส่งข้อมูลเลย 💌
+        </button>
+
+        <button type="button" class="btn btn-secondary"
+          onclick="closeReportForm()"
+          style="width:100%;margin-top:10px">
+          กลับหน้าหลัก
+        </button>
+
+        <p id="formMessage" class="form-note" aria-live="polite"></p>
+
+        <p class="form-note">
+          🔒 กรุณากรอกเฉพาะข้อมูลที่จำเป็นต่อการติดตามสิ่งของ
+        </p>
+      </form>
+    </div>
+  </div>
 </section>
 
-<iframe name="submitFrame" id="submitFrame" title="ผลการส่งแบบฟอร์ม" style="display:none"></iframe>
+<iframe name="submitFrame" id="submitFrame"
+  title="ผลการส่งแบบฟอร์ม" style="display:none"></iframe>
+
+<!-- ระบบติดตามสถานะ -->
+<section class="tracking-section" id="tracking">
+  <div class="container">
+    <div class="tracking-box">
+
+      <div class="tracking-heading">
+        <div class="bell">🔔</div>
+        <h2>ติดตามสถานะสิ่งของ</h2>
+        <p>เช็กความคืบหน้าการแจ้งของหายได้ที่นี่ 💙</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="sv-search-input"
+          placeholder="🔍 ค้นหาชื่อสิ่งของ..."
+          oninput="filterSchoolVoiceItems()">
+
+        <button type="button" onclick="loadSchoolVoiceItems()">
+          ↻
+        </button>
+      </div>
+
+      <div id="sv-list">
+        <p class="sv-loading">กำลังโหลดข้อมูล... ☁️</p>
+      </div>
+
+      <p class="tracking-note">
+        ✨ ข้อมูลสถานะอัปเดตจากระบบ School Voice
+      </p>
+
+    </div>
+  </div>
+</section>
 
 <section class="how-section" id="how">
-<div class="container">
-<div class="section-head">
-<span class="section-tag">EASY PEASY! 🫧</span>
-<h2>วิธีการใช้งาน School Voice</h2>
-<p>ไม่ต้องเก่งเทคโนโลยีก็ทำได้ แค่ 5 ขั้นตอนง่าย ๆ เท่านั้น!</p>
-</div>
-<div class="steps">
-<div class="step"><div class="step-number">01</div><div class="step-emoji">📱</div><h3>เข้าสู่เว็บไซต์</h3><p>เปิดลิงก์ School Voice ผ่านโทรศัพท์มือถือหรืออุปกรณ์ที่ใช้งานได้</p></div>
-<div class="step"><div class="step-number">02</div><div class="step-emoji">🧭</div><h3>เลือกประเภท</h3><p>เลือกแจ้งของหาย หากเป็นเจ้าของที่กำลังตามหา หรือแจ้งพบของเมื่อเจอสิ่งของ</p></div>
-<div class="step"><div class="step-number">03</div><div class="step-emoji">✍️</div><h3>กรอกข้อมูล</h3><p>ระบุรายละเอียดสิ่งของ สี ลักษณะ สถานที่ และข้อมูลอื่น ๆ ตามช่องที่กำหนด</p></div>
-<div class="step"><div class="step-number">04</div><div class="step-emoji">💌</div><h3>ส่งแบบฟอร์ม</h3><p>ตรวจสอบข้อมูลให้เรียบร้อย แล้วกดส่งเพื่อบันทึกการแจ้งรายการ</p></div>
-<div class="step"><div class="step-number">05</div><div class="step-emoji">🏫</div><h3>ติดต่อประชาสัมพันธ์</h3><p>หากต้องการติดตามหรือสอบถามเพิ่มเติม สามารถติดต่อประชาสัมพันธ์ของโรงเรียนได้</p></div>
-</div>
-<div class="tip-box">💡 <b>ทริคเล็ก ๆ จากเรา:</b> ยิ่งบอกรายละเอียดได้ชัดเจนมากเท่าไร ก็ยิ่งช่วยให้แยกแยะสิ่งของได้ง่ายขึ้นนะ อย่าลืมตรวจสอบข้อมูลก่อนกดส่งด้วยล่ะ!</div>
-</div>
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">EASY PEASY! 🫧</span>
+      <h2>วิธีการใช้งาน School Voice</h2>
+      <p>ไม่ต้องเก่งเทคโนโลยีก็ทำได้ แค่ 5 ขั้นตอนง่าย ๆ เท่านั้น!</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-emoji">📱</div>
+        <h3>เข้าสู่เว็บไซต์</h3>
+        <p>เปิดลิงก์ School Voice ผ่านโทรศัพท์มือถือหรืออุปกรณ์ที่ใช้งานได้</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-emoji">🧭</div>
+        <h3>เลือกประเภท</h3>
+        <p>เลือกแจ้งของหาย หากเป็นเจ้าของที่กำลังตามหา หรือแจ้งพบของเมื่อเจอสิ่งของ</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-emoji">✍️</div>
+        <h3>กรอกข้อมูล</h3>
+        <p>ระบุรายละเอียดสิ่งของ สี ลักษณะ สถานที่ และข้อมูลอื่น ๆ ตามช่องที่กำหนด</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <div class="step-emoji">💌</div>
+        <h3>ส่งแบบฟอร์ม</h3>
+        <p>ตรวจสอบข้อมูลให้เรียบร้อย แล้วกดส่งเพื่อบันทึกการแจ้งรายการ</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">05</div>
+        <div class="step-emoji">🏫</div>
+        <h3>ติดต่อประชาสัมพันธ์</h3>
+        <p>หากต้องการติดตามหรือสอบถามเพิ่มเติม สามารถติดต่อประชาสัมพันธ์ของโรงเรียนได้</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      💡 <b>ทริคเล็ก ๆ จากเรา:</b>
+      ยิ่งบอกรายละเอียดได้ชัดเจนมากเท่าไร
+      ก็ยิ่งช่วยให้แยกแยะสิ่งของได้ง่ายขึ้นนะ
+      อย่าลืมตรวจสอบข้อมูลก่อนกดส่งด้วยล่ะ!
+    </div>
+  </div>
 </section>
 
 <section class="about-section" id="about">
-<div class="container">
-<div class="section-head">
-<span class="section-tag">A LITTLE SPACE WITH A BIG HEART 💗</span>
-<h2>เกี่ยวกับเรา</h2>
-<p>เพราะของทุกชิ้นมีเจ้าของ และทุกการช่วยเหลือมีความหมาย</p>
-</div>
-<div class="about-card">
-<div class="about-art">🔔💙</div>
-<div class="about-text">
-<h3>รู้จักกับ School Voice</h3>
-<p>School Voice เป็นโครงการเว็บไซต์สำหรับแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน ที่จัดทำขึ้นเพื่อเป็นอีกหนึ่งช่องทางในการอำนวยความสะดวกให้แก่นักเรียนและบุคลากรของโรงเรียน</p>
-<p>เราเข้าใจดีว่าการทำของหายอาจทำให้เกิดความกังวล โดยเฉพาะสิ่งของที่จำเป็นต่อการเรียนหรือของใช้ส่วนตัว ขณะเดียวกัน หากใครพบสิ่งของที่ไม่ทราบว่าเป็นของใคร การแจ้งข้อมูลไว้ก็อาจช่วยให้เจ้าของได้พบของของตนเองอีกครั้ง</p>
-<p>เว็บไซต์นี้จึงถูกออกแบบให้มีขั้นตอนที่เข้าใจง่าย สามารถเข้าใช้งานผ่านโทรศัพท์มือถือได้ และช่วยรวบรวมข้อมูลการแจ้งรายการไว้ในรูปแบบออนไลน์ เพื่อให้การแจ้งข้อมูลเป็นเรื่องสะดวกและเข้าถึงได้มากขึ้น</p>
-<p>เป้าหมายของเราไม่ใช่แค่การตามหาสิ่งของที่หายไป แต่ยังอยากส่งเสริมการแบ่งปัน ความรับผิดชอบ และน้ำใจเล็ก ๆ ระหว่างเพื่อนนักเรียนในโรงเรียนอีกด้วย</p>
-<div class="values"><span>💙 ใช้งานง่าย</span><span>🔍 ช่วยตามหาของ</span><span>🤝 แบ่งปันน้ำใจ</span><span>🌷 สร้างสังคมที่ดี</span></div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="faq-section" id="faq">
-<div class="container">
-<div class="section-head">
-<span class="section-tag">JUST A LITTLE FAQ 🌷</span>
-<h2>คำถามที่พบบ่อย</h2>
-<p>มีข้อสงสัยใช่ไหม? ลองดูคำตอบตรงนี้ได้เลย</p>
-</div>
-<div class="faq-list">
-<details><summary>School Voice ใช้สำหรับอะไร?</summary><p>ใช้สำหรับแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน เพื่อช่วยให้การติดตามสิ่งของสะดวกขึ้น</p></details>
-<details><summary>ใครสามารถเข้าใช้งานได้บ้าง?</summary><p>นักเรียนและบุคลากรของโรงเรียนที่ต้องการแจ้งข้อมูลเกี่ยวกับสิ่งของที่หายหรือพบ</p></details>
-<details><summary>ถ้ากรอกข้อมูลผิดต้องทำอย่างไร?</summary><p>สามารถติดต่อประชาสัมพันธ์ของโรงเรียนเพื่อสอบถามและแจ้งรายละเอียดเพิ่มเติมได้</p></details>
-<details><summary>หากพบของแล้วต้องนำไปไว้ที่ไหน?</summary><p>ควรนำส่งประชาสัมพันธ์ของโรงเรียน เพื่อให้สามารถดูแลสิ่งของและช่วยประสานกับเจ้าของได้</p></details>
-</div>
-</div>
-</section>
-
-<div class="final-cta">
-<h2>ช่วยกันคนละนิด โรงเรียนน่าอยู่ขึ้นอีกเยอะ! 🩵</h2>
-<p>ของที่หายอาจกำลังรอเจ้าของอยู่ อย่าลืมช่วยกันเป็นส่วนหนึ่งของการแบ่งปันนะ</p>
-<a href="#report" class="btn btn-primary">เริ่มต้นใช้งาน School Voice ✨</a>
-</div>
-
-<footer>
-<div class="footer-brand">🔔 SCHOOL VOICE</div>
-<div>พื้นที่เล็ก ๆ เพื่อเสียงของพวกเรา</div>
-<div>โครงการแจ้งของหายและแจ้งพบสิ่งของภายในโรงเรียน</div>
-<div>© 2026 School Voice | Made with love 💙</div>
-</footer>
-
-<div class="mobile-nav">
-<a href="#home"><b>🏠</b>หน้าแรก</a>
-<a href="#report"><b>🔎</b>แจ้งรายการ</a>
-<a href="#how"><b>📖</b>วิธีใช้</a>
-<a href="#about"><b>💌</b>เกี่ยวกับเรา</a>
-</div>
-
-<script>
-let waitingForResponse = false;
-
-function openReportForm(type) {
-const section = document.getElementById("reportFormSection");
-document.getElementById("reportType").value = type;
-document.getElementById("formTitle").textContent = "แบบฟอร์ม" + type;
-document.getElementById("formMessage").textContent = "";
-section.style.display = "block";
-section.scrollIntoView({behavior:"smooth"});
-}
-
-function closeReportForm() {
-document.getElementById("reportFormSection").style.display = "none";
-document.getElementById("report").scrollIntoView({behavior:"smooth"});
-}
-
-function submitReport() {
-if (waitingForResponse) return false;
-
-const form = document.getElementById("reportForm");
-if (!form.reportValidity()) return false;
-
-waitingForResponse = true;
-const button = document.getElementById("submitButton");
-const message = document.getElementById("formMessage");
-
-button.disabled = true;
-button.textContent = "กำลังส่งข้อมูล... 💌";
-message.style.color = "#528eae";
-message.textContent = "กำลังส่งคำขอ กรุณารอสักครู่";
-
-return true;
-}
-
-document.getElementById("submitFrame").addEventListener("load", function() {
-if (!waitingForResponse) return;
-
-waitingForResponse = false;
-
-const form = document.getElementById("reportForm");
-const button = document.getElementById("submitButton");
-const message = document.getElementById("formMessage");
-
-form.reset();
-button.disabled = false;
-button.textContent = "ส่งข้อมูลเลย 💌";
-
-message.style.color = "#369b79";
-message.textContent = "ส่งคำขอแล้ว 💙 โปรดตรวจสอบกับประชาสัมพันธ์หากต้องการติดตามรายการ";
-});
-
-if ("serviceWorker" in navigator) {
-window.addEventListener("load", () => {
-navigator.serviceWorker.register("./sw.js").catch(() => {});
-});
-}
-</script>
-  
-<
-  margin: 6px 0;
-  font-size: 14px;
-}
-#sv-tracking .sv-status {
-  display: inline-block;
-  border-radius: 20px;
-  padding: 6px 12px;
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: bold;
-  background: #fff0c9;
-  color: #986500;
-}
-#sv-tracking .sv-status.done {
-  background: #d9f8e5;
-  color: #187342;
-}
-#sv-tracking .sv-status.progress {
-  background: #dceeff;
-  color: #246ba6;
-}
-#sv-tracking .sv-note {
-  text-align: center;
-  color: #7396b2;
-}
-#sv-tracking .sv-loading {
-  text-align: center;
-  padding: 20px;
-}
-</style>
-
-  
-</body>
-</html>
-                                                                                                      </html>
-                                                                                                      
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">A LITTLE SPACE WITH A BIG HEART 💗</span>
+      <h2>เกี่ยวกับเรา</h2>
+      <p>เพราะของทุกชิ้นมีเจ้าของ และทุกการช่วยเหลือมีความหมาย</p>
+                                         
